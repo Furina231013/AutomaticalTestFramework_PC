@@ -1,0 +1,1 @@
+-ID:/grpc_v1.50/examples/cpp/gRPC_AutoTesting/include -ID:/grpc_v1.50/examples/cpp/gRPC_AutoTesting/build -ID:/grpc_v1.50/examples/cpp/gRPC_AutoTesting/./gtest_include/googletest -isystem C:/PROGRA~2/grpc/include

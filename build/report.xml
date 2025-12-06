@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="2" failures="1" disabled="0" errors="0" time="39.403" timestamp="2025-07-09T13:56:23.844" name="AllTests">
+  <testsuite name="DistributedSystemTest" tests="2" failures="1" disabled="0" skipped="0" errors="0" time="33.448" timestamp="2025-07-09T13:56:29.768">
+    <testcase name="ImportCodeBind" file="D:\grpc_v1.50\examples\cpp\gRPC_AutoTesting\src\test_cases.cpp" line="67" status="run" result="completed" time="33.399" timestamp="2025-07-09T13:56:29.769" classname="DistributedSystemTest">
+      <failure message="D:\grpc_v1.50\examples\cpp\gRPC_AutoTesting\src\distributed_test.cpp:116&#x0A;Expected equality of these values:&#x0A;  res&#x0A;    Which is: -1&#x0A;  0&#x0A;Failed to unbind device&#x0A;" type=""><![CDATA[D:\grpc_v1.50\examples\cpp\gRPC_AutoTesting\src\distributed_test.cpp:116
+Expected equality of these values:
+  res
+    Which is: -1
+  0
+Failed to unbind device
+]]></failure>
+    </testcase>
+    <testcase name="Z_StopTestCases" file="D:\grpc_v1.50\examples\cpp\gRPC_AutoTesting\src\test_cases.cpp" line="101" status="run" result="completed" time="0.04" timestamp="2025-07-09T13:57:03.173" classname="DistributedSystemTest" />
+  </testsuite>
+</testsuites>

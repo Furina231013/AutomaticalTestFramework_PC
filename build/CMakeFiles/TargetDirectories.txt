@@ -1,0 +1,5 @@
+D:/grpc_v1.50/examples/cpp/gRPC_AutoTesting/build/CMakeFiles/cb_grpc_proto.dir
+D:/grpc_v1.50/examples/cpp/gRPC_AutoTesting/build/CMakeFiles/AutomaticalTest.dir
+D:/grpc_v1.50/examples/cpp/gRPC_AutoTesting/build/CMakeFiles/test.dir
+D:/grpc_v1.50/examples/cpp/gRPC_AutoTesting/build/CMakeFiles/edit_cache.dir
+D:/grpc_v1.50/examples/cpp/gRPC_AutoTesting/build/CMakeFiles/rebuild_cache.dir

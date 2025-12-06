@@ -1,0 +1,866 @@
+// Copyright 2015 gRPC authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package AutomaticalTest;
+
+// 全接口service
+service DmAPIService {
+  rpc SetDMAccessPermissionAndInitDM (CommonRequest) returns (CommonReply) {}
+
+  rpc StartDiscovering (StartDiscoveringParam) returns (CommonReply) {}
+
+  rpc StopDiscovering (StopDiscoveringParam) returns (CommonReply) {}
+
+  rpc BindTarget (BindTargetParam) returns (CommonReply) {}
+
+  rpc UnBindDevice (UnBindDeviceParam) returns (CommonReply) {}
+
+  rpc ImportAuthCode (ImportAuthCodeParam) returns (CommonReply) {}
+
+  rpc GetTrustedDeviceList (CommonRequest) returns (GetTrustedDeviceListParam) {}
+
+  rpc CheckSrcAccessControl (DmAccessParam) returns (CommonReply) {}
+
+  rpc CheckSinkAccessControl (DmAccessParam) returns (CommonReply) {}
+
+  rpc CheckSrcIsSameAccount (DmAccessParam) returns (CommonReply) {}
+
+  rpc CheckSinkIsSameAccount (DmAccessParam) returns (CommonReply) {}
+
+  rpc GetDeviceNetworkIdList (GetDeviceNetworkIdListRequest) returns (GetDeviceNetworkIdListReply) {}
+
+  rpc RestoreLocalDeviceName (RestoreLocalDeviceNameParam) returns (CommonReply) {}
+
+  rpc GetLocalServiceInfoByBundleNameAndPinExchangeType (LocalServiceInfoRequest) returns (LocalServiceInfoReply) {}
+
+  rpc SetLocalDeviceName (SetLocalDeviceNameParam) returns (CommonReply) {}
+
+  rpc SetRemoteDeviceName (SetRemoteDeviceNameParam) returns (CommonReply) {}
+
+  rpc GetUdidByNetworkId (GetUdidByNetworkIdRequest) returns (GetUdidByNetworkIdReply) {}
+
+  rpc GetUuidByNetworkId (GetUuidByNetworkIdRequest) returns (GetUuidByNetworkIdReply) {}
+
+  rpc RegisterPinHolderCallback (RegisterPinHolderCallbackParam) returns (CommonReply) {}
+
+  rpc UnRegisterPinHolderCallback (RegisterPinHolderCallbackParam) returns (CommonReply) {}
+
+  rpc GetLocalDisplayDeviceName (GetLocalDisplayDeviceNameRequest) returns (GetLocalDisplayDeviceNameReply) {}
+
+  rpc RegisterLocalServiceInfo (LocalServiceInfoReply) returns (CommonReply) {}
+
+  rpc UnRegisterLocalServiceInfo (LocalServiceInfoRequest) returns (CommonReply) {}
+
+  rpc UpdateLocalServiceInfo (LocalServiceInfoReply) returns (CommonReply) {}
+
+  rpc ExportAuthCode (CommonRequest) returns (ExportAuthCodeReply) {}
+
+  rpc GetNetworkTypeByNetworkId (GetNetworkTypeByNetworkIdRequest) returns (GetNetworkTypeByNetworkIdReply) {}
+
+  rpc GetDeviceType (GetDeviceTypeRequest) returns (GetDeviceTypeReply) {}
+
+  rpc GetDeviceName (GetDeviceNameRequest) returns (GetDeviceNameReply) {}
+
+  rpc GetLocalDeviceName (CommonRequest) returns (GetLocalDeviceNameReply) {}
+
+  rpc GetLocalDeviceInfo (GetLocalDeviceInfoRequest) returns (GetLocalDeviceInfoReply) {}
+
+  rpc GetDeviceInfo (GetDeviceInfoRequest) returns (GetDeviceInfoReply) {}
+
+  rpc GetAvailableDeviceList (GetAvailableDeviceListRequest) returns (GetAvailableDeviceListReply) {}
+
+  rpc CreatePinHolder (PinHolderRequest) returns (CommonReply) {}
+
+  rpc DestroyPinHolder (PinHolderRequest) returns (CommonReply) {}
+
+  rpc NotifyEvent (NotifyEventRequest) returns (CommonReply) {}
+
+  rpc GetEncryptedUuidByNetworkId (GetEncryptedUuidByNetworkIdRequest) returns (GetEncryptedUuidByNetworkIdReply) {}
+
+  rpc GenerateEncryptedUuid (GenerateEncryptedUuidRequest) returns (GenerateEncryptedUuidReply) {}
+
+  rpc RegisterAuthenticationType (RegisterAuthenticationTypeRequest) returns (CommonReply) {}
+
+  rpc GetAllTrustedDeviceList (GetAllTrustedDeviceListRequest) returns (GetAllTrustedDeviceListReply) {}
+
+  rpc GetDeviceScreenStatus (GetDeviceScreenStatusRequest) returns (GetDeviceScreenStatusReply) {}
+
+  rpc StopAuthenticateDevice (StopAuthenticateDeviceRequest) returns (CommonReply) {}
+
+  rpc GetNetworkIdByUdid (GetNetworkIdByUdidRequest) returns (GetNetworkIdByUdidReply) {}
+
+  rpc RegisterCredentialAuthStatusCallback (RegisterCallbackRequest) returns (CommonReply) {}
+
+  rpc UnRegisterCredentialAuthStatusCallback (RegisterCallbackRequest) returns (CommonReply) {}
+
+  rpc RegisterSinkBindCallback (RegisterCallbackRequest) returns (CommonReply) {}
+
+  rpc UnRegisterSinkBindCallback (RegisterCallbackRequest) returns (CommonReply) {}
+
+  rpc RegisterDeviceScreenStatusCallback (RegisterCallbackRequest) returns (CommonReply) {}
+
+  rpc UnRegisterDeviceScreenStatusCallback (RegisterCallbackRequest) returns (CommonReply) {}
+
+  rpc GetDeviceProfileInfoList (GetDeviceProfileInfoListRequest) returns (CommonReply) {}
+
+  rpc GetDeviceIconInfo (GetDeviceIconInfoRequest) returns (CommonReply) {}
+
+  rpc PutDeviceProfileInfoList (PutDeviceProfileInfoListRequest) returns (CommonReply) {}
+
+  rpc RegisterDiscoveryCallback (StartDiscoveringParam) returns (CommonReply) {}
+
+  rpc UnRegisterDiscoveryCallback (UnRegisterDiscoveryCallbackRequest) returns (CommonReply) {}
+
+  rpc StartAdvertising (StartAdvertisingParam) returns (CommonReply) {}
+
+  rpc StopAdvertising (StopAdvertisingParam) returns (CommonReply) {}
+
+  rpc GetDeviceSecurityLevel (GetDeviceSecurityLevelRequest) returns (GetDeviceSecurityLevelReply) {}
+
+  rpc IsSameAccount (IsSameAccountRequest) returns (CommonReply) {}
+
+  rpc CheckAccessControl (DmAccessParam) returns (CommonReply) {}
+
+  rpc CheckIsSameAccount (DmAccessParam) returns (CommonReply) {}
+
+  rpc GetErrCode (GetErrCodeParam) returns (CommonReply) {}
+
+  rpc ShiftLNNGear (ShiftLNNGearRequest) returns (CommonReply) {}
+
+  rpc SetDnPolicy (SetDnPolicyParam) returns (CommonReply) {}
+
+  rpc UnbindTarget (UnbindTargetRequest) returns (CommonReply) {}
+
+  rpc RegDevTrustChangeCallback (RegDevTrustChangeCallbackRequest) returns (CommonReply) {}
+
+  rpc DpAclAdd (DpAclAddRequest) returns (CommonReply) {}
+
+  rpc ChangeProcessName (ChangeProcessNameRequest) returns (CommonReply) {}
+
+  rpc GetCurrentUserIdAndAccountIdAndTokenId (GetCurrentUserIdAndAccountIdAndTokenIdRequest) returns (GetCurrentUserIdAndAccountIdAndTokenIdReply) {}
+
+  rpc NotifySinkGetPinCode (CommonRequest) returns (SinkPinCode) {}
+
+  rpc InitTestDemo (CommonRequest) returns (CommonReply) {}
+
+  rpc ReleaseTestDemo (CommonRequest) returns (CommonReply) {}
+
+  rpc TestStop (CommonRequest) returns (CommonReply) {}
+
+  rpc GetUdidHash (GetUdidHashRequest) returns (GetUdidHashReply) {}
+
+  rpc InitDeviceManager (CommonRequest) returns (CommonReply) {}
+
+  rpc UnInitDeviceManager (CommonRequest) returns (CommonReply) {}
+
+  rpc RegisterDevStateCallback (RegisterDevCallbackRequest) returns (CommonReply) {}
+
+  rpc UnRegisterDevStateCallback (UnRegisterDevCallbackRequest) returns (CommonReply) {}
+
+  rpc RegisterDevStatusCallback (RegisterDevCallbackRequest) returns (CommonReply) {}
+
+  rpc UnRegisterDevStatusCallback (UnRegisterDevCallbackRequest) returns (CommonReply) {}
+
+  rpc RegisterDeviceManagerFaCallback (CommonRequest) returns (CommonReply) {}
+
+  rpc UnRegisterDeviceManagerFaCallback (CommonRequest) returns (CommonReply) {}
+
+  rpc SetUserOperation (SetUserOperationRequest) returns (CommonReply) {}
+
+  rpc RequestCredential (RequestCredentialRequest) returns (RequestCredentialReply) {}
+
+  rpc ImportCredential (ImportCredentialRequest) returns (CommonReply) {}
+
+  rpc DeleteCredential (DeleteCredentialRequest) returns (CommonReply) {}
+
+  rpc RegisterCredentialCallback (CommonRequest) returns (CommonReply) {}
+
+  rpc UnRegisterCredentialCallback (CommonRequest) returns (CommonReply) {}
+  
+  rpc RequestCredentialret (RequestCredentialRequest) returns (ReplyCredentialReply) {}
+  
+  rpc CheckCredential (ImportCredentialSecRequest) returns (ReplyCredentialReply) {}
+
+  rpc ImportCredentialret (ImportCredentialSecRequest) returns (ReplyCredentialReply) {}
+
+  rpc DeleteCredentialret (ImportCredentialSecRequest) returns (ReplyCredentialReply) {}
+
+  rpc CheckAPIAccessPermission (CommonRequest) returns (CommonReply) {}
+
+  rpc CheckNewAPIAccessPermission (CommonRequest) returns (CommonReply) {}
+}
+
+// 回调相关
+service DmCallbackService {
+  rpc OnDeviceFound (OnDeviceFoundVec) returns (CommonReply) {}
+
+  rpc OnBindResult (OnBindResultParam) returns (CommonReply) {}
+
+  rpc OnSetLocalDeviceNameResult (OnSetLocalDeviceNameResultParam) returns (CommonReply) {}
+
+  rpc OnSetRemoteDeviceNameResult (OnSetRemoteDeviceNameParam) returns (CommonReply) {}
+
+  rpc OnPinHolderEvent (OnPinHolderEventParam) returns (CommonReply) {}
+
+  rpc OnCredentialAuthStatus (OnCredentialAuthStatusRequest) returns (CommonReply) {}
+
+  rpc OnDeviceScreenStatus (OnDeviceScreenStatusRequest) returns (CommonReply) {}
+
+  rpc OnGetDeviceProfileInfoListResult (OnGetDeviceProfileInfoListResultRequest) returns (CommonReply) {}
+
+  rpc OnGetDeviceIconInfoResult (OnGetDeviceIconInfoResultRequest) returns (CommonReply) {}
+
+  rpc OnPublishResult (OnPublishParam) returns (CommonReply) {}
+
+  rpc OnUnbindResult (OnUnbindResultParam) returns (CommonReply) {}
+
+  rpc OnDeviceTrustChange (OnDeviceTrustChangeParam) returns (CommonReply) {}
+
+  rpc OnDeviceState (OnDeviceStateRequest) returns (CommonReply) {}
+
+  rpc OnDeviceStatus (OnDeviceStatusRequest) returns (CommonReply) {}
+
+  rpc OnCredentialResult (OnCredentialResultRequest) returns (CommonReply) {}
+
+  rpc OnCallDeviceManagerUi (OnDeviceManagerUiRequest) returns (CommonReply) {}
+}
+
+enum DmPinHolderEventProto {
+  CREATE = 0;
+  CREATE_RESULT = 1;
+  DESTROY = 2;
+  DESTROY_RESULT = 3;
+  PIN_TYPE_CHANGE = 4;
+  PIN_TYPE_CHANGE_RESULT = 5;
+}
+
+enum DmAuthFormProto {
+  INVALID_TYPE = 0;
+  PEER_TO_PEER = 1;
+  IDENTICAL_ACCOUNT = 2;
+  ACROSS_ACCOUNT = 3;
+  SHARE = 4;
+}
+
+message ChangeProcessNameRequest {
+  string processName = 1;
+}
+
+message DpAclAddRequest {
+  int64 accessControlId = 1;
+  string udid = 2;
+  int32 bindType = 3;
+}
+
+message GetCurrentUserIdAndAccountIdAndTokenIdRequest {
+  string pkgName = 1;
+}
+
+message GetCurrentUserIdAndAccountIdAndTokenIdReply {
+  int32 userId = 1;
+  string accountId = 2;
+  int64 tokenId = 3;
+}
+
+message OnDeviceTrustChangeParam {
+  string udid = 1;
+  string uuid = 2;
+  DmAuthFormProto authForm = 3;
+}
+
+message OnUnbindResultParam {
+  PeerTargetIdProto targetId = 1;
+  int32 result = 2;
+  string content = 3;
+}
+
+message RegDevTrustChangeCallbackRequest {
+  string pkgName = 1;
+}
+
+message UnbindTargetRequest {
+  string pkgName = 1;
+  PeerTargetIdProto targetId = 2;
+  map<string, string> unbindParam = 3;
+}
+
+message IsSameAccountRequest {
+  string networkId = 1;
+}
+
+message ShiftLNNGearRequest {
+  string pkgName = 1;
+}
+
+message UnRegisterDiscoveryCallbackRequest {
+  string pkgName = 1;
+}
+
+message OnPublishParam {
+  int32 publishId = 1;
+  int32 publishResult = 2;
+}
+
+message StartAdvertisingParam {
+  string pkgName = 1;
+  map<string, string> advertiseParam = 2;
+}
+
+message StopAdvertisingParam {
+  string pkgName = 1;
+  map<string, string> advertiseParam = 2;
+}
+
+message GetDeviceSecurityLevelRequest {
+  string pkgName = 1;
+  string networkId = 2;
+}
+
+message GetDeviceSecurityLevelReply {
+  int32 securityLevel = 1;
+}
+
+message GetErrCodeParam {
+  int32 errCode = 1;
+}
+
+message SetDnPolicyParam {
+  string pkgName = 1;
+  map<string, string> policy = 2;
+}
+
+message OnGetDeviceProfileInfoListResultRequest {
+  repeated DmDeviceProfileInfoProto infos = 1;
+  int32 code = 2;
+}
+
+message OnGetDeviceIconInfoResultRequest {
+  DmDeviceIconInfoProto info = 1;
+  int32 code = 2;
+}
+
+message DmDeviceIconInfoProto {
+  string productId = 1;
+  string subProductId = 2;
+  string internalModel = 3;
+  string imageType = 4;
+  string specName = 5;
+  string wiseVersion = 6;
+  string version = 7;
+  string url = 8;
+  repeated int32 icon = 9;
+}
+
+message GetDeviceIconInfoRequest {
+  string pkgName = 1;
+  DmDeviceIconInfoFilterOptionsProto filter = 2;
+}
+
+message DmDeviceIconInfoFilterOptionsProto {
+  string productid = 1;
+  string subProductId = 2;
+  string internalModel = 3;
+  string imageType = 4;
+  string specName = 5;
+}
+
+message DmDeviceProfileInfoProto {
+  string deviceId = 1;
+  string deviceSn = 2;
+  string mac = 3;
+  string model = 4;
+  string internalModel = 5;
+  string deviceType = 6;
+  string manufacturer = 7;
+  string deviceName = 8;
+  string productName = 9;
+  string productId = 10;
+  string subProductId = 11;
+  string sdkVersion = 12;
+  string bleMac = 13;
+  string brMac = 14;
+  string sleMac = 15;
+  string firmwareVersion = 16;
+  string hardwareVersion = 17;
+  string softwareVersion = 18;
+  int32 protocolType = 19;
+  int32 setupType = 20;
+  string wiseDeviceId = 21;
+  string wiseUserId = 22;
+  string registerTime = 23;
+  string modifyTime = 24;
+  string shareTime = 25;
+  bool isLocalDevice = 26;
+  repeated DmServiceProfileInfoProto services = 27;
+}
+
+message DmServiceProfileInfoProto {
+  string deviceId = 1;
+  string serviceId = 2;
+  string serviceType = 3;
+  map<string, string> data = 4;
+}
+
+message PutDeviceProfileInfoListRequest {
+  string pkgName = 1;
+  repeated DmDeviceProfileInfoProto infos = 2;
+}
+
+message DmDeviceProfileInfoFilterOptionsProto {
+  bool isCloud = 1;
+  repeated string deviceIdList = 2;
+}
+
+message GetDeviceProfileInfoListRequest {
+  string pkgName = 1;
+  DmDeviceProfileInfoFilterOptionsProto filter = 2;
+}
+
+message OnDeviceScreenStatusRequest {
+  DmDeviceInfoProto info = 1;
+}
+
+message OnDeviceManagerUiRequest {
+  string paramJson = 1;
+}
+message SetUserOperationRequest {
+  string pkgName = 1;
+  int32 action = 2;
+  string params = 3;
+}
+
+message RequestCredentialReply {
+  string returnJsonStr = 1;
+}
+message RequestCredentialRequest {
+  string pkgName = 1;
+  string reqJsonStr = 2;
+}
+
+message ImportCredentialRequest {
+  string pkgName = 1;
+  string credentialInfo = 2;
+}
+
+message OnCredentialResultRequest {
+  int32 action = 1;
+  int32 credentialResult = 2;
+}
+
+message DeleteCredentialRequest {
+  string pkgName = 1;
+  string deleteInfo = 2;
+}
+
+message RegisterDevCallbackRequest {
+  string pkgName = 1;
+  string extra = 2;
+}
+
+message UnRegisterDevCallbackRequest {
+  string pkgName = 1;
+}
+
+message OnDeviceStateRequest {
+  DmDeviceInfoProto info = 1;
+}
+
+message OnDeviceStatusRequest {
+  DmDeviceBasicInfoProto infos = 1;
+}
+
+message OnCredentialAuthStatusRequest {
+  string deviceList = 1;
+  int32 deviceTypeId = 2;
+  int32 errcode = 3;
+}
+
+message RegisterCallbackRequest {
+  string pkgName = 1;
+}
+
+message GetDeviceScreenStatusRequest {
+  string pkgName = 1;
+  string networkId = 2;
+}
+
+message GetDeviceScreenStatusReply {
+  int32 screenStatus = 1;
+}
+
+message StopAuthenticateDeviceRequest {
+  string pkgName = 1;
+}
+
+message GetNetworkIdByUdidRequest {
+  string pkgName = 1;
+  string udid = 2;
+}
+
+message GetNetworkIdByUdidReply {
+  string networkId = 1;
+}
+
+message GetAllTrustedDeviceListRequest {
+  string pkgName = 1;
+  string extra = 2;
+}
+
+message GetAllTrustedDeviceListReply {
+  repeated DmDeviceInfoProto infos = 1;
+}
+
+message RegisterAuthenticationTypeRequest {
+  string pkgName = 1;
+  map<string, string> authParam = 2;
+}
+
+message DmDeviceBasicInfoProto {
+  string deviceId = 1;
+  string deviceName = 2;
+  int32 deviceTypeId = 3;
+  string networkId = 4;
+  string extraData = 5;
+}
+
+message GetAvailableDeviceListRequest {
+  string pkgName = 1;
+}
+
+message GetAvailableDeviceListReply {
+  repeated DmDeviceBasicInfoProto infos = 1;
+}
+
+message GetDeviceInfoRequest {
+  string pkgName = 1;
+  string networkId = 2;
+}
+
+message GetDeviceInfoReply {
+  DmDeviceInfoProto info = 1;
+}
+
+message GetLocalDeviceInfoRequest {
+  string pkgName = 1;
+}
+
+message GetLocalDeviceInfoReply {
+  DmDeviceInfoProto info = 1;
+}
+
+message OnPinHolderEventParam {
+  DmPinHolderEventProto event = 1;
+  int32 result = 2;
+  string content = 3;
+}
+
+message GetLocalDeviceNameReply {
+  string deviceName = 1;
+}
+
+message GetDeviceTypeRequest {
+  string pkgName = 1;
+  string networkId = 2;
+}
+
+message GetDeviceTypeReply {
+  int32 deviceType = 1;
+}
+
+message GetDeviceNameRequest {
+  string pkgName = 1;
+  string networkId = 2;
+}
+
+message GetDeviceNameReply {
+  string deviceName = 1;
+}
+
+message GetNetworkTypeByNetworkIdRequest {
+  string pkgName = 1;
+  string networkId = 2;
+}
+
+message GetNetworkTypeByNetworkIdReply {
+  int32 networkType = 1;
+}
+
+message ExportAuthCodeReply {
+  string authCode = 1;
+}
+
+message DMLocalServiceInfoProto {
+  string bundleName = 1;
+  int32 authBoxType = 2;
+  int32 authType = 3;
+  int32 pinExchangeType = 4;
+  string pinCode = 5;
+  string description = 6;
+  string extraInfo = 7;
+}
+
+message GetLocalDisplayDeviceNameRequest {
+  string pkgName = 1;
+  int32 maxNameLength = 2;
+}
+
+message GetLocalDisplayDeviceNameReply {
+  string displayName = 1;
+}
+
+message RegisterPinHolderCallbackParam {
+  string pkgName = 1;
+}
+
+//发现参数
+message StartDiscoveringParam {
+  string pkgName = 1;
+  map<string, string> discoverParam = 2;
+  map<string, string> filterOptions = 3;
+}
+
+message StopDiscoveringParam {
+  string pkgName = 1;
+  map<string, string> discoverParam = 2;
+}
+
+message OnDeviceFoundParam {
+  // 对应DmDeviceInfo
+  string deviceId = 1;
+  string deviceName = 2;
+  int32 deviceTypeId = 3;
+  string networkId = 4;
+  int32 range = 5;
+  int32 networkType = 6;
+  int32 DmAuthForm = 7;
+  string extraData = 8;
+  int32 index = 9;
+}
+
+message DmDeviceInfoProto {
+  string deviceId = 1;
+  string deviceName = 2;
+  int32 deviceTypeId = 3;
+  string networkId = 4;
+  int32 range = 5;
+  int32 networkType = 6;
+  int32 authForm = 7;
+  string extraData = 8;
+}
+
+message NotifyEventRequest {
+  string pkgName = 1;
+  int32 eventId = 2;
+  string event = 3;
+}
+
+enum DmPinTypeProto {
+  NUMBER_PIN_CODE = 0;
+  QR_CODE = 1;
+  VISIBLE_LLIGHT = 2;
+  SUPER_SONIC = 3;
+}
+
+message PinHolderRequest {
+  string pkgName = 1;
+  int32 index = 2;
+  DmPinTypeProto pinType = 3;
+  string payLoad = 4;
+}
+
+message GetEncryptedUuidByNetworkIdRequest {
+  string pkgName = 1;
+  string networkId = 2;
+}
+
+message GetEncryptedUuidByNetworkIdReply {
+  string uuid = 1;
+}
+
+message GenerateEncryptedUuidRequest {
+  string pkgName = 1;
+  string uuid = 2;
+  string appId = 3;
+}
+
+message GenerateEncryptedUuidReply {
+  string encryptedUuid = 1;
+}
+
+message OnDeviceFoundVec {
+  repeated OnDeviceFoundParam items = 1;
+}
+
+// 绑定相关
+message PeerTargetIdProto {
+  string deviceId = 1;
+  string brMac = 2;
+  string bleMac = 3;
+  string wifiIp = 4;
+  int32 wifiPort = 5;
+}
+
+message BindTargetParam {
+  string pkgName = 1;
+  PeerTargetIdProto targetId = 2;
+  map<string, string> bindParam = 3;
+  int32 bindIndex = 4;
+}
+
+message UnBindDeviceParam {
+  string pkgName = 1;
+  string deviceId = 2;
+  string extra = 3;
+  int32 index = 4;
+}
+
+message OnBindResultParam {
+  string udid = 1;
+  int32 result = 2;
+  int32 status = 3;
+  string content = 4;
+}
+
+message ImportAuthCodeParam {
+  int32 authCode = 1;
+}
+
+message GetTrustedDeviceListParam {
+  repeated OnDeviceFoundParam items = 1;
+}
+
+message SinkPinCode {
+  int32 pinCode = 1;
+}
+
+message GetUdidByNetworkIdRequest {
+  string pkgName = 1;
+  string networkId = 2;
+}
+
+message GetUdidByNetworkIdReply {
+  string udid = 1;
+}
+
+message GetUuidByNetworkIdRequest {
+  string pkgName = 1;
+  string networkId = 2;
+}
+
+message GetUuidByNetworkIdReply {
+  string uuid = 1;
+}
+
+message OnSetLocalDeviceNameResultParam {
+  int32 code = 1;
+}
+
+message OnSetRemoteDeviceNameParam {
+  int32 code = 1;
+}
+
+message SetLocalDeviceNameParam {
+  string pkgName = 1;
+  string deviceName = 2;
+}
+
+message SetRemoteDeviceNameParam {
+  string pkgName = 1;
+  string deviceId = 2;
+  string deviceName = 3;
+}
+
+message LocalServiceInfoRequest {
+  string bundleName = 1;
+  int32 pinExchangeType = 2;
+}
+
+message LocalServiceInfoReply {
+  DMLocalServiceInfoProto info = 1;
+}
+
+message RestoreLocalDeviceNameParam {
+  string pkgName = 1;
+}
+
+message NetworkIdQueryFilter {
+  string wiseDeviceId = 1;
+  int32 onlineStatus = 2;
+  string deviceType = 3;
+  string deviceProductId = 4;
+  string deviceModel = 5;
+}
+
+message GetDeviceNetworkIdListRequest {
+  string bundleName = 1;
+  NetworkIdQueryFilter filter = 2;
+}
+
+message GetDeviceNetworkIdListReply {
+  repeated string networkIds = 1;
+}
+
+message DmAccessCallerParam {
+  string accountId = 1;
+  string pkgName = 2;
+  string networkId = 3;
+  int32 userId = 4;
+  int64 tokenId = 5;
+  string extra = 6;
+}
+
+message DmAccessCalleeParam {
+  string accountId = 1;
+  string pkgName = 2;
+  string peerId = 3;
+  string networkId = 4;
+  int32 userId = 5;
+  int64 tokenId = 6;
+  string extra = 7;
+}
+
+message DmAccessParam {
+  DmAccessCallerParam callerParam = 1;
+  DmAccessCalleeParam calleeParam = 2;
+}
+
+message ImportCredentialSecRequest {
+  string pkgName = 1;
+  string reqJsonStr = 2;
+  string returnJsonStr = 3;
+}
+
+message ReplyCredentialReply {
+  string returnJsonStr = 1;
+}
+
+// 获取设备UDID Hash值并返回
+message GetUdidHashRequest {
+  string udid = 1;
+}
+
+message GetUdidHashReply {
+  string udidHash = 1;
+}
+
+// 通用入参/出参
+message CommonRequest {
+  string requestData = 1;
+}
+
+message CommonReply {
+  string replyData = 1;
+}

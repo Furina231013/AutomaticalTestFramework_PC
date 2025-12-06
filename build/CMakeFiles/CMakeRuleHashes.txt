@@ -1,0 +1,2 @@
+# Hashes of file build rules.
+7d9b8cde9b916074084e249bfa6b64c8 AutomaticalTest.pb.cc

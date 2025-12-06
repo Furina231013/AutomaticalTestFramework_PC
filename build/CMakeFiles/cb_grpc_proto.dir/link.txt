@@ -1,0 +1,2 @@
+D:\MinGW\bin\ar.exe qc libcb_grpc_proto.a CMakeFiles/cb_grpc_proto.dir/AutomaticalTest.grpc.pb.cc.obj CMakeFiles/cb_grpc_proto.dir/AutomaticalTest.pb.cc.obj
+D:\MinGW\bin\ranlib.exe libcb_grpc_proto.a

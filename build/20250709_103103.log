@@ -1,0 +1,64 @@
+
+===== Log Begin: Wed Jul 09 10:31:03 2025
+Automatical Test Framework Start...
+
+====== Device-Server Assignment ======
+Device 1 UDID: 2f011130375330303010b5228d0dab00 -> Server: server1 (localhost:50051)
+Device 1 UDID: 2f011130375330303010b5228d0dab00 <- Callback: callback1 (localhost:50053)
+Device 2 UDID: 2f011130375330303010b5228d0eab00 -> Server: server2 (localhost:50052)
+Device 2 UDID: 2f011130375330303010b5228d0eab00 <- Callback: callback2 (localhost:50054)
+=====================================
+
+[DEBUG] GetUdidHash for client: server2
+GetUdidHash success.
+[GetUdidHash] UDID Hash for 4B8580220DE968804F4F3C12297C49DD28CC72D21BF965C1E866E1B367B3C7D8 is 1b04cd2679795a33
+[DEBUG] GetUdidHash for client: server1
+GetUdidHash success.
+[GetUdidHash] UDID Hash for 12E496E5718F2C86417827F8DD3E32D27799F92776C2B40D77264BCD12923534 is 67a7329437bee050
+[DEBUG] Initializing test demo for client: server2
+InitTestDemo success: Demo Init Start...
+[DEBUG] Initializing test demo for client: server1
+InitTestDemo success: Demo Init Start...
+
+=== Client Received Device Found Callback ===
+Device ID: 1b04cd2679795a33
+Device Index: 1000
+[DEBUG] Callback received - Type: 0, Index: 0
+StartDiscovery success: Discovery started
+StopDiscovery success: Discovery stopped
+[RunBindTarget] Discover Info - Index: 1000, UDID: 1b04cd2679795a33
+[RunBindTarget] Binding index: 1000 for client: server1
+
+=== Client Received Bind Result Callback ===
+[DEBUG] Callback received - Type: 1, Index: 0
+BindTarget success: BindTarget started
+GetTrustedDeviceList success.
+[RunGetTrustedDeviceList] GetUdidByClientName udid is 2f011130375330303010b5228d0dab00
+[RunGetTrustedDeviceList] deviceMap Size is 1
+
+=== Client Received Trusted Device List ===
+Device ID: 1b04cd2679795a33
+Device index: 2000
+[RunGetTrustedDeviceList] context[2f011130375330303010b5228d0dab00].trust_device_info[2000] = 1b04cd2679795a33
+GetTrustedDeviceList success.
+[RunGetTrustedDeviceList] GetUdidByClientName udid is 2f011130375330303010b5228d0eab00
+[RunGetTrustedDeviceList] deviceMap Size is 1
+
+=== Client Received Trusted Device List ===
+Device ID: 67a7329437bee050
+Device index: 2000
+[RunGetTrustedDeviceList] context[2f011130375330303010b5228d0eab00].trust_device_info[2000] = 67a7329437bee050
+[RunUnbindDevice] Discover Info - Index: 2000, UDID: 1b04cd2679795a33
+[DEBUG] Releasing test demo for client: server2
+ReleaseTestDemo success: Demo Release Start...
+[DEBUG] Releasing test demo for client: server1
+ReleaseTestDemo success: Demo Release Start...
+[DEBUG] Skipping init for test: Z_StopTestCases
+StopTest success: Server shutting down
+StopTest success: Server shutting down
+[DEBUG] Skipping release for test: Z_StopTestCases
+[DEBUG] Removing client: server1
+[DEBUG] Removing client: server2
+HTML report generated: report.html
+===== Log End: Wed Jul 09 10:31:54 2025
+
